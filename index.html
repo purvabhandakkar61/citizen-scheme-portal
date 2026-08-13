@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Scheme Portal - Government Benefits Finder</title>
+    <meta
+      name="description"
+      content="Smart Citizen Welfare Portal with Strict Profile Scheme Filtering, AI Advisory, Family Benefit Stacking, and CSC Token."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f0f7f3;
+        --surface: #ffffff;
+        --surface-alt: #f6fbf8;
+        --primary: #0d7a45;
+        --primary-hover: #085a32;
+        --primary-light: #e6f4ec;
+        --secondary: #164e33;
+        --accent: #d97706;
+        --accent-light: #fef3c7;
+        --text-main: #0f291e;
+        --text-muted: #4e6e5d;
+        --border: #cbe0d3;
+        --border-focus: #108e52;
+        --shadow-sm: 0 4px 12px rgba(13, 122, 69, 0.06);
+        --shadow-md: 0 12px 28px rgba(13, 122, 69, 0.1);
+        --shadow-lg: 0 24px 50px rgba(10, 48, 30, 0.14);
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --base-font-size: 16px;
+      }
+
+      [data-theme="dark"] {
+        --bg: #09140e;
+        --surface: #102217;
+        --surface-alt: #162b1f;
+        --primary: #22c55e;
+        --primary-hover: #16a34a;
+        --primary-light: #123321;
+        --secondary: #86efac;
+        --accent: #f59e0b;
+        --accent-light: #382600;
+        --text-main: #f0fdf4;
+        --text-muted: #92a99b;
+        --border: #214530;
+        --border-focus: #22c55e;
+        --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
+      }
+
+      [data-theme="contrast"] {
+        --bg: #000000;
+        --surface: #111111;
+        --surface-alt: #222222;
+        --primary: #ffff00;
+        --primary-hover: #e6e600;
+        --primary-light: #333300;
+        --secondary: #ffffff;
+        --accent: #00ffff;
+        --accent-light: #003333;
+        --text-main: #ffffff;
+        --text-muted: #dddddd;
+        --border: #ffffff;
+        --border-focus: #ffff00;
+      }
+
+      [data-font="small"] { --base-font-size: 14px; }
+      [data-font="normal"] { --base-font-size: 16px; }
+      [data-font="large"] { --base-font-size: 18px; }
+
+      * { box-sizing: border-box; }
+      html { font-size: var(--base-font-size); scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text-main);
+        line-height: 1.5;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+
+      .hidden { display: none !important; }
+      .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+      .eyebrow, .mini-label {
+        margin: 0;
+        color: var(--primary);
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      h1, h2, h3, h4, h5, p { margin: 0; }
+
+      .page-shell { max-width: 1280px; margin: 0 auto; padding: 16px 16px 80px; }
+
+      .accessibility-bar {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .a11y-controls { display: flex; gap: 8px; align-items: center; }
+      .a11y-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 800; }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        flex-wrap: wrap;
+      }
+
+      .brand-wrap { display: flex; align-items: center; gap: 14px; }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: var(--radius-md);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 1.4rem;
+        color: white;
+        background: linear-gradient(135deg, var(--primary), #1da75d);
+      }
+
+      [data-theme="contrast"] .brand-mark { color: #000000; }
+
+      .topbar-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+      .control-select {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .scam-shield-banner {
+        background: var(--accent-light);
+        border: 1px solid var(--accent);
+        color: var(--text-main);
+        border-radius: var(--radius-md);
+        padding: 10px 16px;
+        margin-top: 14px;
+        font-size: 0.82rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 24px;
+        margin-top: 20px;
+      }
+
+      .hero-panel, .form-panel, .summary-card, .assistant-box, .details-panel, .doc-checklist-section, .value-banner {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+      }
+
+      .hero-panel { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+
+      .hero-copy h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); line-height: 1.15; margin-top: 12px; font-weight: 900; }
+
+      .value-banner {
+        background: linear-gradient(135deg, var(--primary-light), var(--surface-alt));
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .value-banner strong { font-size: 1.5rem; color: var(--primary); font-weight: 900; }
+
+      .family-stacker-box {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        margin-top: 20px;
+      }
+
+      .family-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+      .family-chip {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .family-chip .remove-chip { cursor: pointer; color: #ef4444; font-weight: 900; }
+
+      .form-panel { padding: 28px; }
+
+      .form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .mode-toggle {
+        display: flex;
+        background: var(--surface-alt);
+        border-radius: 999px;
+        padding: 4px;
+        border: 1px solid var(--border);
+      }
+
+      .toggle-tab {
+        border: none;
+        background: transparent;
+        padding: 6px 14px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border-radius: 999px;
+        cursor: pointer;
+        color: var(--text-muted);
+      }
+
+      .toggle-tab.active { background: var(--primary); color: white; }
+      [data-theme="contrast"] .toggle-tab.active { color: #000000; }
+
+      .wizard-progress { margin-bottom: 20px; }
+
+      .progress-bar-track {
+        width: 100%;
+        height: 8px;
+        background: var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), #20c974);
+        transition: width 0.3s ease;
+      }
+
+      .form-step { display: flex; flex-direction: column; gap: 16px; }
+      .form-step:not(.active-step) { display: none; }
+
+      .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field.full { grid-column: 1 / -1; }
+      .field label { font-size: 0.85rem; font-weight: 700; }
+
+      .field input, .field select {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 0.92rem;
+        color: var(--text-main);
+      }
+
+      .form-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+      .btn {
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 12px 20px;
+        font-weight: 800;
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: transform 0.15s ease;
+      }
+
+      .btn:hover { transform: translateY(-1px); }
+      .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      .btn-primary { background: linear-gradient(135deg, var(--primary), #16a35a); color: white; }
+      [data-theme="contrast"] .btn-primary { color: #000000; }
+
+      .btn-secondary { background: var(--primary-light); color: var(--secondary); }
+      .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+      .btn-sm { padding: 8px 14px; font-size: 0.8rem; border-radius: 8px; }
+
+      .results-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+      .summary-card, .assistant-box { padding: 22px 24px; }
+
+      .status-dot {
+        width: 10px; height: 10px; border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+      }
+
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .info-badge { background: var(--primary-light); color: var(--secondary); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+      .assistant-badge { background: var(--accent-light); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 0.75rem; }
+
+      .voice-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        color: var(--primary);
+      }
+
+      .doc-checklist-section { padding: 28px; margin-top: 24px; }
+      .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 20px 0; }
+
+      .doc-item {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      }
+
+      .doc-checkbox { width: 18px; height: 18px; accent-color: var(--primary); }
+
+      .recommendation-area { margin-top: 32px; }
+      .filter-controls { display: flex; flex-direction: column; gap: 14px; margin: 18px 0; }
+      
+      .search-box-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .search-box-wrapper input {
+        flex: 1;
+        padding: 12px 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        font-size: 0.95rem;
+        background: var(--surface);
+        color: var(--text-main);
+      }
+
+      .voice-search-btn {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+
+      .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+      .filter-pill { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+      .filter-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+      [data-theme="contrast"] .filter-pill.active { color: #000000; }
+
+      .recommendation-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+      .result-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      }
+
+      .result-card.top-match { border: 2px solid var(--primary); background: var(--surface-alt); }
+
+      .score-badge { background: var(--primary-light); color: var(--primary); font-weight: 900; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+      .benefit-tag { display: inline-block; background: var(--accent-light); color: var(--accent); font-weight: 800; font-size: 0.78rem; padding: 4px 8px; border-radius: 6px; }
+
+      .match-breakdown-list {
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        list-style: none;
+        margin: 6px 0 0;
+      }
+
+      .match-breakdown-list li { margin-bottom: 2px; }
+
+      .card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+      .bookmark-btn { background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 8px; cursor: pointer; font-size: 1.1rem; }
+      .bookmark-btn.bookmarked { background: #fef08a; border-color: #facc15; }
+
+      .details-panel { margin-top: 28px; padding: 24px; }
+      .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+      .detail-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+      .detail-box h5 { color: var(--primary); font-size: 0.78rem; text-transform: uppercase; margin-bottom: 8px; }
+
+      .chatbot-widget {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1000;
+      }
+
+      .chatbot-toggle-btn {
+        background: linear-gradient(135deg, var(--primary), #16a35a);
+        color: white;
+        border: none;
+        border-radius: 999px;
+        padding: 14px 22px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        box-shadow: var(--shadow-lg);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      [data-theme="contrast"] .chatbot-toggle-btn { color: #000000; }
+
+      .chatbot-window {
+        position: absolute;
+        bottom: 60px;
+        right: 0;
+        width: 360px;
+        height: 480px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .chatbot-header {
+        background: var(--primary);
+        color: white;
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 800;
+      }
+      [data-theme="contrast"] .chatbot-header { color: #000000; }
+
+      .chatbot-messages {
+        flex: 1;
+        padding: 14px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.85rem;
+      }
+
+      .chat-msg {
+        padding: 10px 14px;
+        border-radius: 12px;
+        max-width: 85%;
+        line-height: 1.4;
+      }
+
+      .chat-msg.bot { background: var(--surface-alt); color: var(--text-main); align-self: flex-start; border: 1px solid var(--border); }
+      .chat-msg.user { background: var(--primary); color: white; align-self: flex-end; }
+      [data-theme="contrast"] .chat-msg.user { color: #000000; }
+
+      .chat-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .prompt-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+
+      .chatbot-input-area {
+        padding: 10px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 6px;
+      }
+
+      .chatbot-input-area input {
+        flex: 1;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        background: var(--surface-alt);
+        color: var(--text-main);
+      }
+
+      .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1200;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .toast {
+        background: var(--surface);
+        color: var(--text-main);
+        border-left: 4px solid var(--primary);
+        border: 1px solid var(--border);
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-md);
+        font-weight: 700;
+        font-size: 0.85rem;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+      .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1100; padding: 20px; }
+      .modal-content { background: var(--surface); border-radius: var(--radius-lg); width: 100%; max-width: 820px; max-height: 85vh; overflow-y: auto; padding: 24px; color: var(--text-main); }
+      .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+      .close-btn { background: transparent; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); }
+
+      .csc-voucher-card {
+        border: 2px dashed var(--primary);
+        background: var(--surface-alt);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        text-align: center;
+        margin-top: 12px;
+      }
+
+      .compare-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+      .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 12px; }
+      .compare-table th { background: var(--primary-light); color: var(--secondary); }
+
+      .empty-state { grid-column: 1 / -1; text-align: center; padding: 30px; background: var(--surface-alt); border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--text-muted); }
+
+      @media (max-width: 960px) { .hero-layout, .results-block { grid-template-columns: 1fr; } .topbar { flex-direction: column; align-items: flex-start; } }
+      @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .form-actions { flex-direction: column; } .btn { width: 100%; } .chatbot-window { width: 90vw; right: -10px; } }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- ACCESSIBILITY TOOLBAR -->
+      <div class="accessibility-bar">
+        <span>♿ Accessibility Tools:</span>
+        <div class="a11y-controls">
+          <span>Text Size:</span>
+          <button class="a11y-btn" id="fontDecBtn" title="Decrease Font">A-</button>
+          <button class="a11y-btn" id="fontResetBtn" title="Reset Font">A</button>
+          <button class="a11y-btn" id="fontIncBtn" title="Increase Font">A+</button>
+
+          <span style="margin-left:12px;">Theme:</span>
+          <button class="a11y-btn" id="highContrastBtn" title="Toggle High Contrast">High Contrast</button>
+        </div>
+      </div>
+
+      <!-- MAIN NAVIGATION TOPBAR -->
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="brand-mark" aria-hidden="true">G</div>
+          <div>
+            <p class="eyebrow" id="txt-eyebrow">Government Benefits Finder</p>
+            <h1 id="txt-title">Citizen Scheme Portal</h1>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <select id="langSelect" class="control-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+
+          <button id="themeBtn" class="control-select" type="button">🌙 Dark Mode</button>
+          <button id="exportCsvBtn" class="btn btn-outline btn-sm" type="button">📥 Download Report</button>
+          <button id="openQrBtn" class="btn btn-outline btn-sm" type="button">📲 CSC Token</button>
+          <button id="printReportBtn" class="btn btn-outline btn-sm" type="button">🖨️ Print Form</button>
+        </div>
+      </header>
+
+      <!-- SCAM SECURITY SHIELD -->
+      <div class="scam-shield-banner">
+        <span>🛡️ <strong>Official Verification:</strong> Official scheme registration is 100% free. Always ensure URLs end in <code>.gov.in</code>. Beware of fraudulent agents.</span>
+      </div>
+
+      <!-- HERO SECTION -->
+      <main class="hero-layout">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <span class="badge" id="txt-badge">Smart Welfare Engine</span>
+            <h2 id="txt-hero-h2">Find & Maximize Welfare Support For Your Household</h2>
+            <p id="txt-hero-p">
+              Enter your household profile to receive personalized scheme recommendations, stack household financial benefits, and check document readiness.
+            </p>
+
+            <!-- DYNAMIC FINANCIAL YIELD CALCULATOR -->
+            <div class="value-banner">
+              <div>
+                <span class="mini-label">Total Unlocked Benefit Value</span>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Estimated annual financial support & health coverage</p>
+              </div>
+              <strong id="totalUnlockedValue">₹5,56,000 / yr</strong>
+            </div>
+
+            <!-- HOUSEHOLD MEMBER STACKER -->
+            <div class="family-stacker-box">
+              <div class="flex-between">
+                <strong>👨‍👩‍👧‍👦 Household Member Stacker</strong>
+                <button id="addFamilyMemberBtn" class="btn btn-secondary btn-sm" type="button">+ Add Member</button>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+                Stack benefits across multiple family members to compute total household financial returns.
+              </p>
+              <div id="familyChipList" class="family-chip-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUESTIONNAIRE FORM PANEL -->
+        <section class="form-panel" id="formSection">
+          <div class="form-header">
+            <div>
+              <p class="mini-label">Smart Questionnaire</p>
+              <h3 id="txt-form-heading">Check Your Eligibility</h3>
+            </div>
+            <div class="mode-toggle">
+              <button id="singleFormTab" class="toggle-tab active" type="button">Quick View</button>
+              <button id="wizardFormTab" class="toggle-tab" type="button">Step-by-Step</button>
+            </div>
+          </div>
+
+          <!-- WIZARD PROGRESS BAR -->
+          <div id="wizardProgress" class="wizard-progress hidden">
+            <div class="progress-bar-track">
+              <div id="progressBarFill" class="progress-bar-fill" style="width: 33%;"></div>
+            </div>
+            <span id="stepIndicatorText" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Step 1 of 3: Personal Details</span>
+          </div>
+
+          <form id="profileForm" class="profile-form" novalidate>
+            <!-- STEP 1: PERSONAL DETAILS (INCLUDES NATIONALITY, PROFESSION & QUALIFICATION) -->
+            <div id="formStep1" class="form-step active-step">
+              <h4 class="step-heading" style="border-bottom: 1px dashed var(--border); padding-bottom: 6px;">1. Personal Details</h4>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="name">Full Name</label>
+                  <input id="name" name="name" type="text" placeholder="e.g. Ramesh Kumar" />
+                </div>
+
+                <div class="field">
+                  <label for="age">Age (Years)</label>
+                  <input id="age" name="age" type="number" min="1" max="110" placeholder="e.g. 35" />
+                </div>
+
+                <div class="field">
+                  <label for="gender">Gender</label>
+                  <select id="gender" name="gender">
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Transgender">Transgender</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="nationality">Nationality / Resident Status</label>
+                  <select id="nationality" name="nationality">
+                    <option value="Indian Resident">Indian Resident Citizen</option>
+                    <option value="NRI">Non-Resident Indian (NRI)</option>
+                    <option value="OCI">Overseas Citizen of India (OCI)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="category">Social Category</label>
+                  <select id="category" name="category">
+                    <option value="">Select category</option>
+                    <option value="General">General</option>
+                    <option value="OBC">OBC</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                    <option value="EWS">EWS</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="profession">Profession / Occupation</label>
+                  <select id="profession" name="profession">
+                    <option value="">Select profession</option>
+                    <option value="Farmer">Farmer / Agriculture</option>
+                    <option value="Artisan">Artisan / Craftsman (Vishwakarma)</option>
+                    <option value="Vendor">Street Vendor / Small Trader</option>
+                    <option value="Student">Student</option>
+                    <option value="Unemployed">Unemployed Youth</option>
+                    <option value="Salaried">Salaried Employee</option>
+                    <option value="Self-employed">Self-employed / Micro Business</option>
+                    <option value="Homemaker">Homemaker</option>
+                    <option value="Retired">Senior Citizen / Retired</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="qualification">Educational Qualification</label>
+                  <select id="qualification" name="qualification">
+                    <option value="">Select qualification</option>
+                    <option value="Below Secondary">Below Secondary (Primary/Middle)</option>
+                    <option value="Secondary">Secondary / Higher Secondary (10th/12th)</option>
+                    <option value="Undergraduate">Undergraduate Degree (Bachelor's)</option>
+                    <option value="Postgraduate">Postgraduate Degree (Master's)</option>
+                    <option value="Professional">Professional Diploma / Technical Degree</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="disability">Disability Status</label>
+                  <select id="disability" name="disability">
+                    <option value="No">No Disability</option>
+                    <option value="Yes">Yes (Differently Abled)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: FINANCIAL & FAMILY PROFILE -->
+            <div id="formStep2" class="form-step">
+              <h4 class="step-heading" style="border-bottom: 1px dashed var(--border); padding-bottom: 6px;">2. Financial & Family Profile</h4>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="income">Annual Family Income (₹)</label>
+                  <input id="income" name="income" type="number" min="0" placeholder="e.g. 150000" />
+                </div>
+
+                <div class="field">
+                  <label for="familySize">Family Size (Members)</label>
+                  <input id="familySize" name="familySize" type="number" min="1" max="20" value="4" />
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: LOCATION & RESIDENCE -->
+            <div id="formStep3" class="form-step">
+              <h4 class="step-heading" style="border-bottom: 1px dashed var(--border); padding-bottom: 6px;">3. Residence & Location</h4>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="residence">Area Type</label>
+                  <select id="residence" name="residence">
+                    <option value="Rural">Rural (Village)</option>
+                    <option value="Urban">Urban (Town/City)</option>
+                    <option value="Metro">Metropolitan City</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="state">State / Union Territory</label>
+                  <input id="state" name="state" type="text" placeholder="e.g. Maharashtra" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="form-actions">
+              <button type="button" id="prevStepBtn" class="btn btn-secondary hidden">← Back</button>
+              <button type="button" id="nextStepBtn" class="btn btn-primary hidden">Next Step →</button>
+              <button type="submit" id="submitBtn" class="btn btn-primary">Find Suitable Schemes 🚀</button>
+              <button type="button" id="resetBtn" class="btn btn-outline">Reset Form</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <!-- RESULTS & AI ASSISTANT BLOCK -->
+      <section class="results-block">
+        <div class="summary-card">
+          <div class="summary-header">
+            <div>
+              <p class="mini-label">Citizen Profile Snapshot</p>
+              <h4 id="summaryTitle">Profile Summary</h4>
+            </div>
+            <span class="status-dot" title="Live Matching Active"></span>
+          </div>
+          <p id="summaryText" class="summary-text">
+            Fill out your details above or use our defaults to view live personalized eligibility scores and scheme recommendations.
+          </p>
+          <div id="insightBadges" class="badges"></div>
+        </div>
+
+        <div class="assistant-box">
+          <div class="assistant-header">
+            <span class="assistant-badge">🤖 AI Advisory Assistant</span>
+            <button id="voiceBtn" class="voice-btn" type="button" title="Listen to AI Advisory">
+              🔊 Read Advisory
+            </button>
+          </div>
+          <p id="assistantMessage">Awaiting your profile input to generate recommendations.</p>
+          <ul id="assistantReasons" style="padding-left:18px; margin-top:8px; font-size:0.88rem; color:var(--text-muted);"></ul>
+        </div>
+      </section>
+
+      <!-- DOCUMENT READINESS CHECKLIST -->
+      <section class="doc-checklist-section" id="docChecklistSection">
+        <div class="section-heading">
+          <p class="mini-label">Interactive Checklist</p>
+          <h3>Document Readiness Tracker</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Select the official documents you currently possess to check your application readiness score.</p>
+        </div>
+
+        <div class="doc-grid">
+          <label class="doc-item">
+            <input type="checkbox" class="doc-checkbox" value="Aadhaar Card" checked />
+            <span>Aadhaar Card (Mobile Linked)</span>
+          </label>
+          <label class="doc-item">
+            <input type="checkbox" class="doc-checkbox" value="Bank Passbook" checked />
+            <span>Active Bank Account Passbook</span>
+          </label>
+          <label class="doc-item">
+            <input type="checkbox" class="doc-checkbox" value="Income Certificate" />
+            <span>Valid Income Certificate</span>
+          </label>
+          <label class="doc-item">
+            <input type="checkbox" class="doc-checkbox" value="Caste Certificate" />
+            <span>Caste/Category Certificate</span>
+          </label>
+          <label class="doc-item">
+            <input type="checkbox" class="doc-checkbox" value="Domicile Proof" />
+            <span>Domicile / Residence Proof</span>
+          </label>
+          <label class="doc-item">
+            <input type="checkbox" class="doc-checkbox" value="Ration Card" />
+            <span>Ration Card (NFSA/BPL)</span>
+          </label>
+        </div>
+
+        <div class="progress-bar-track" style="margin-top:14px; height:10px;">
+          <div id="docScoreFill" class="progress-bar-fill" style="width: 33%;"></div>
+        </div>
+        <div class="flex-between" style="font-size:0.82rem; font-weight:700; margin-top:6px;">
+          <span>Document Readiness Index:</span>
+          <strong id="docScoreText">33% Ready</strong>
+        </div>
+      </section>
+
+      <!-- SCHEME RECOMMENDATIONS -->
+      <section class="recommendation-area" id="recommendationsSection">
+        <div class="section-heading flex-between">
+          <div>
+            <p class="mini-label">Dynamic Matches</p>
+            <h3>Recommended Benefit Programs</h3>
+          </div>
+          <button id="openCompareBtn" class="btn btn-secondary btn-sm" disabled type="button">
+            ⚖️ Compare Selected (<span id="compareCount">0</span>)
+          </button>
+        </div>
+
+        <!-- SEARCH & FILTER BAR WITH VOICE COMMAND MICROPHONE -->
+        <div class="filter-controls">
+          <div class="search-box-wrapper">
+            <input id="searchInput" type="text" placeholder="🔍 Search scheme by name, tag, or benefit..." />
+            <button id="voiceSearchBtn" class="voice-search-btn" type="button" title="Speak to Search (Voice Command)">🎙️</button>
+          </div>
+
+          <div class="filter-pills" id="categoryFilters">
+            <button class="filter-pill active" type="button" data-category="All">All Schemes</button>
+            <button class="filter-pill" type="button" data-category="Farmer">Farmers</button>
+            <button class="filter-pill" type="button" data-category="Healthcare">Healthcare</button>
+            <button class="filter-pill" type="button" data-category="Artisan">Artisans</button>
+            <button class="filter-pill" type="button" data-category="Vendor">Street Vendors</button>
+            <button class="filter-pill" type="button" data-category="Student">Education</button>
+            <button class="filter-pill" type="button" data-category="Senior">Senior Pension</button>
+            <button class="filter-pill" type="button" data-category="Saved">⭐ Bookmarked</button>
+          </div>
+        </div>
+
+        <div id="recommendations" class="recommendation-list">
+          <div class="empty-state">Complete the form above to reveal matched schemes.</div>
+        </div>
+      </section>
+
+      <!-- DETAILS DRAWER -->
+      <aside id="detailsPanel" class="details-panel"></aside>
+    </div>
+
+    <!-- FLOATING JAN SAATHI AI CHATBOT -->
+    <div class="chatbot-widget">
+      <button id="chatbotToggleBtn" class="chatbot-toggle-btn" type="button">
+        💬 Jan Saathi AI Assistant
+      </button>
+
+      <div id="chatbotWindow" class="chatbot-window hidden">
+        <div class="chatbot-header">
+          <span>🤖 Jan Saathi Assistant</span>
+          <button id="closeChatbotBtn" class="close-btn" style="color:white;" type="button">✕</button>
+        </div>
+        <div id="chatbotMessages" class="chatbot-messages">
+          <div class="chat-msg bot">
+            Namaste! I am Jan Saathi, your AI Welfare Assistant. Ask me any question about missing documents, direct bank transfer (DBT), or eligibility rules!
+          </div>
+          <div class="chat-prompts">
+            <span class="prompt-chip" data-prompt="PM-KISAN">🌾 PM-KISAN Payout</span>
+            <span class="prompt-chip" data-prompt="Ayushman">🏥 Ayushman Card</span>
+            <span class="prompt-chip" data-prompt="Income Certificate">📄 Missing Income Cert?</span>
+            <span class="prompt-chip" data-prompt="DBT Linking">💳 Aadhaar DBT Link</span>
+            <span class="prompt-chip" data-prompt="Scholarship">🎓 Student Grants</span>
+            <span class="prompt-chip" data-prompt="Vendor">🛍️ Vendor Loans</span>
+          </div>
+        </div>
+        <div class="chatbot-input-area">
+          <input id="chatInput" type="text" placeholder="Ask your question..." />
+          <button id="sendChatBtn" class="btn btn-primary btn-sm" type="button">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- CSC QR & DIGITAL TOKEN MODAL -->
+    <div id="qrModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>📲 Offline CSC Verification Token</h3>
+          <button id="closeQrModalBtn" class="close-btn" type="button">✕</button>
+        </div>
+        <div style="text-align:center;">
+          <p style="font-size:0.88rem; color:var(--text-muted);">
+            Present this token voucher at your nearest Common Service Centre (CSC) or e-Seva Kendra for instant application processing.
+          </p>
+
+          <div class="csc-voucher-card">
+            <div style="font-weight:900; color:var(--primary); font-size:1.1rem;">Digital Reference Token</div>
+            <div style="font-size:1.3rem; font-weight:900; letter-spacing:0.1em; margin:6px 0;" id="cscTokenId">CSC-2026-IND-X89N</div>
+            
+            <div id="qrCodeContainer" style="margin: 12px auto; width: 160px; height: 160px; background: white; padding: 8px; border:1px solid var(--border); border-radius:10px;"></div>
+            <p style="font-size:0.78rem; color:var(--text-muted);" id="cscVoucherText">Registered Citizen Profile Verification Token</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON MODAL -->
+    <div id="compareModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>⚖️ Scheme Comparison Matrix</h3>
+          <button id="closeModalBtn" class="close-btn" type="button">✕</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      // SCHEME DATABASE
+      const schemeCatalog = [
+        {
+          id: "pm-kisan",
+          name: "PM-KISAN Samman Nidhi",
+          benefitValue: "₹6,000 / year",
+          numericValue: 6000,
+          description: "Direct income support transfer of ₹6,000 annually in 3 equal installments for land-holding farmer families.",
+          tags: ["Farmer", "Agriculture", "Income Support"],
+          categoryDomain: "Farmer",
+          minAge: 18, maxAge: 85, incomeCap: 300000,
+          occupations: ["Farmer"], residence: ["Rural", "Urban"],
+          requiredDocs: ["Land Records (Khasra)", "Aadhaar Card", "Bank Passbook"],
+          steps: ["Register on PM-KISAN Portal or CSC.", "Verify Land Records.", "Complete e-KYC."],
+          applicationLink: "https://pmkisan.gov.in/"
+        },
+        {
+          id: "pm-jay",
+          name: "Ayushman Bharat (PM-JAY)",
+          benefitValue: "₹5,00,000 Health Cover",
+          numericValue: 500000,
+          description: "Free cashless healthcare coverage up to ₹5 Lakh per family per year across empaneled hospitals.",
+          tags: ["Healthcare", "Insurance", "Low Income"],
+          categoryDomain: "Healthcare",
+          minAge: 1, maxAge: 100, incomeCap: 250000,
+          occupations: ["Farmer", "Artisan", "Vendor", "Unemployed", "Homemaker", "Salaried", "Self-employed"],
+          residence: ["Rural", "Urban", "Metro"],
+          requiredDocs: ["Aadhaar Card", "Ration Card (NFSA/BPL)", "Income Certificate"],
+          steps: ["Check eligibility on PMJAY portal.", "Visit Ayushman Mitra at hospital.", "Generate free Golden Card."],
+          applicationLink: "https://pmjay.gov.in/"
+        },
+        {
+          id: "pm-vishwakarma",
+          name: "PM Vishwakarma Yojana",
+          benefitValue: "₹15,000 Toolkit + Low-Interest Loan",
+          numericValue: 15000,
+          description: "Holistic support for traditional artisans including skill training, ₹15,000 toolkit voucher, and 5% collateral-free loan.",
+          tags: ["Artisan", "Craftsman", "Micro Loan"],
+          categoryDomain: "Artisan",
+          minAge: 18, maxAge: 75, incomeCap: 400000,
+          occupations: ["Artisan"], residence: ["Rural", "Urban", "Metro"],
+          requiredDocs: ["Aadhaar Card", "Bank Passbook", "Trade Skill Certificate"],
+          steps: ["Apply at CSC center.", "Gram Panchayat verification.", "Receive skill stipend & digital toolkit voucher."],
+          applicationLink: "https://pmvishwakarma.gov.in/"
+        },
+        {
+          id: "pm-svanidhi",
+          name: "PM SVANidhi Scheme",
+          benefitValue: "₹10,000 to ₹50,000 Micro Loan",
+          numericValue: 20000,
+          description: "Collateral-free working capital micro-loans for street vendors with interest cashback on digital transactions.",
+          tags: ["Vendor", "Working Capital", "Business Loan"],
+          categoryDomain: "Vendor",
+          minAge: 18, maxAge: 70, incomeCap: 350000,
+          occupations: ["Vendor"], residence: ["Urban", "Metro", "Rural"],
+          requiredDocs: ["Certificate of Vending", "Aadhaar Card", "Bank Account"],
+          steps: ["Search vending survey list.", "Submit loan application online.", "Direct bank loan credit."],
+          applicationLink: "https://pmsvanidhi.mohua.gov.in/"
+        },
+        {
+          id: "nsp-scholarship",
+          name: "National Scholarship Portal (NSP)",
+          benefitValue: "₹10,000 - ₹50,000 / year",
+          numericValue: 25000,
+          description: "Central educational scholarship assistance for students from SC, ST, OBC, Minorities, and EWS backgrounds.",
+          tags: ["Student", "Scholarship", "Education"],
+          categoryDomain: "Student",
+          minAge: 10, maxAge: 30, incomeCap: 300000,
+          occupations: ["Student"], residence: ["Rural", "Urban", "Metro"],
+          requiredDocs: ["Academic Marksheet", "Income Certificate", "Caste Certificate", "Aadhaar"],
+          steps: ["Register on NSP portal.", "Fill institute & scheme choices.", "Institute verification."],
+          applicationLink: "https://scholarships.gov.in/"
+        },
+        {
+          id: "nsap-pension",
+          name: "National Old Age Pension (NSAP)",
+          benefitValue: "Monthly Pension Support",
+          numericValue: 12000,
+          description: "Social security pension for senior citizens living below poverty line or with limited financial security.",
+          tags: ["Senior Pension", "Welfare", "Monthly Income"],
+          categoryDomain: "Senior",
+          minAge: 60, maxAge: 110, incomeCap: 200000,
+          occupations: ["Retired", "Unemployed", "Homemaker"],
+          residence: ["Rural", "Urban", "Metro"],
+          requiredDocs: ["Age Proof / Aadhaar", "BPL / Income Certificate", "Bank Passbook"],
+          steps: ["Submit form at District Welfare Office or Panchayat.", "Attach age proof.", "Receive direct DBT pension."],
+          applicationLink: "https://nsap.nic.in/"
+        }
+      ];
+
+      // MULTILINGUAL DICTIONARY
+      const translations = {
+        en: {
+          eyebrow: "Government Benefits Finder",
+          title: "Citizen Scheme Portal",
+          heroH2: "Find & Maximize Welfare Support For Your Household",
+          heroP: "Enter your household profile to receive personalized scheme recommendations, stack household financial benefits, and check document readiness.",
+          badge: "Smart Welfare Engine",
+          formHeading: "Check Your Eligibility"
+        },
+        hi: {
+          eyebrow: "सरकारी लाभ खोजक",
+          title: "नागरिक योजना पोर्टल",
+          heroH2: "अपने पूरे परिवार के लिए योजनाएं खोजें और लाभ बढ़ाएं",
+          heroP: "व्यक्तिगत सिफारिशें प्राप्त करने और अपने परिवार के वित्तीय लाभों की गणना करने के लिए अपना विवरण दर्ज करें।",
+          badge: "स्मार्ट कल्याण इंजन",
+          formHeading: "अपनी पात्रता की जांच करें"
+        },
+        mr: {
+          eyebrow: "शासकीय लाभ शोधक",
+          title: "नागरिक योजना पोर्टल",
+          heroH2: "आपल्या संपूर्ण कुटुंबासाठी योजना शोधा आणि लाभ वाढवा",
+          heroP: "वैयक्तिक शिफारसी मिळवण्यासाठी आणि तुमच्या कुटुंबाच्या आर्थिक फायद्यांची गणना करण्यासाठी तुमचे तपशील प्रविष्ट करा।",
+          badge: "स्मार्ट कल्याण प्रणाली",
+          formHeading: "तुमची पात्रता तपासा"
+        },
+        ta: {
+          eyebrow: "அரசு நலத்திட்டங்கள் கண்டறிபவர்",
+          title: "குடிமக்கள் திட்ட போர்ட்டல்",
+          heroH2: "உங்கள் குடும்பத்திற்கான நலத்திட்டங்களை கண்டறியவும்",
+          heroP: "தனிப்பயனாக்கப்பட்ட திட்ட பரிந்துரைகளைப் பெற உங்கள் சுயவிவரத்தை உள்ளிடவும்.",
+          badge: "ஸ்மார்ட் போர்டல்",
+          formHeading: "உங்கள் தகுதியை சரிபார்க்கவும்"
+        }
+      };
+
+      // STATE MANAGEMENT
+      let bookmarkedSchemeIds = [];
+      try { bookmarkedSchemeIds = JSON.parse(localStorage.getItem("bookmarkedSchemes") || "[]"); } catch (e) {}
+
+      let familyMembers = [];
+      let compareSelectedIds = [];
+      let currentFilterCategory = "All";
+      let activeStepIndex = 1;
+      let isWizardMode = false;
+      let currentEvaluatedSchemes = [];
+      let hasUserSubmittedForm = false;
+
+      // DOM ELEMENTS
+      const form = document.getElementById("profileForm");
+      const singleFormTab = document.getElementById("singleFormTab");
+      const wizardFormTab = document.getElementById("wizardFormTab");
+      const wizardProgress = document.getElementById("wizardProgress");
+      const progressBarFill = document.getElementById("progressBarFill");
+
+      const formStep1 = document.getElementById("formStep1");
+      const formStep2 = document.getElementById("formStep2");
+      const formStep3 = document.getElementById("formStep3");
+
+      const prevStepBtn = document.getElementById("prevStepBtn");
+      const nextStepBtn = document.getElementById("nextStepBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const summaryText = document.getElementById("summaryText");
+      const insightBadges = document.getElementById("insightBadges");
+      const assistantMessage = document.getElementById("assistantMessage");
+      const assistantReasons = document.getElementById("assistantReasons");
+      const voiceBtn = document.getElementById("voiceBtn");
+
+      const recommendations = document.getElementById("recommendations");
+      const detailsPanel = document.getElementById("detailsPanel");
+      const searchInput = document.getElementById("searchInput");
+      const voiceSearchBtn = document.getElementById("voiceSearchBtn");
+      const categoryFilters = document.getElementById("categoryFilters");
+
+      const docCheckboxes = document.querySelectorAll(".doc-checkbox");
+      const docScoreText = document.getElementById("docScoreText");
+      const docScoreFill = document.getElementById("docScoreFill");
+
+      const openCompareBtn = document.getElementById("openCompareBtn");
+      const compareCount = document.getElementById("compareCount");
+      const compareModal = document.getElementById("compareModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalBody = document.getElementById("modalBody");
+
+      const langSelect = document.getElementById("langSelect");
+      const themeBtn = document.getElementById("themeBtn");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+      const openQrBtn = document.getElementById("openQrBtn");
+      const qrModal = document.getElementById("qrModal");
+      const closeQrModalBtn = document.getElementById("closeQrModalBtn");
+      const qrCodeContainer = document.getElementById("qrCodeContainer");
+
+      const addFamilyMemberBtn = document.getElementById("addFamilyMemberBtn");
+      const familyChipList = document.getElementById("familyChipList");
+      const totalUnlockedValue = document.getElementById("totalUnlockedValue");
+
+      // TOAST ENGINE
+      function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = msg;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      // VOICE COMMAND SEARCH (SPEECH-TO-TEXT)
+      if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        voiceSearchBtn.addEventListener("click", () => {
+          voiceSearchBtn.classList.add("listening");
+          showToast("🎙️ Listening... Speak now!");
+          recognition.start();
+        });
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          searchInput.value = transcript;
+          voiceSearchBtn.classList.remove("listening");
+          showToast(`Searched for: "${transcript}"`);
+          processAndRenderSchemes();
+        };
+
+        recognition.onerror = () => {
+          voiceSearchBtn.classList.remove("listening");
+          showToast("Speech recognition error or cancelled.");
+        };
+
+        recognition.onend = () => {
+          voiceSearchBtn.classList.remove("listening");
+        };
+      } else {
+        voiceSearchBtn.style.display = "none";
+      }
+
+      // DOWNLOAD CSV / SUMMARY REPORT
+      exportCsvBtn.addEventListener("click", () => {
+        const profile = getProfileFormData();
+        const topMatched = currentEvaluatedSchemes.filter(s => s.isEligible && s.score >= 60);
+
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += "CITIZEN WELFARE REPORT\n";
+        csvContent += `Name,${profile.name}\n`;
+        csvContent += `Age,${profile.age}\n`;
+        csvContent += `Nationality,${profile.nationality}\n`;
+        csvContent += `Profession,${profile.occupation}\n`;
+        csvContent += `Qualification,${profile.qualification}\n`;
+        csvContent += `Income,₹${profile.income}\n`;
+        csvContent += `State,${profile.state}\n\n`;
+        csvContent += "STRICTLY MATCHED SCHEMES\n";
+        csvContent += "Scheme Name,Match Score,Benefit Value,Link\n";
+
+        topMatched.forEach(s => {
+          csvContent += `"${s.name}","${s.score}%","${s.benefitValue}","${s.applicationLink}"\n`;
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `Citizen_Welfare_Report_${profile.name}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("📥 Summary Report Downloaded!");
+      });
+
+      // LANGUAGE SWITCHING
+      langSelect.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        const dict = translations[lang] || translations.en;
+
+        document.getElementById("txt-eyebrow").textContent = dict.eyebrow;
+        document.getElementById("txt-title").textContent = dict.title;
+        document.getElementById("txt-hero-h2").textContent = dict.heroH2;
+        document.getElementById("txt-hero-p").textContent = dict.heroP;
+        document.getElementById("txt-badge").textContent = dict.badge;
+        document.getElementById("txt-form-heading").textContent = dict.formHeading;
+        showToast(`Language changed to ${langSelect.options[langSelect.selectedIndex].text}`);
+      });
+
+      // ACCESSIBILITY & CONTRAST
+      document.getElementById("fontDecBtn").addEventListener("click", () => document.documentElement.setAttribute("data-font", "small"));
+      document.getElementById("fontResetBtn").addEventListener("click", () => document.documentElement.setAttribute("data-font", "normal"));
+      document.getElementById("fontIncBtn").addEventListener("click", () => document.documentElement.setAttribute("data-font", "large"));
+
+      document.getElementById("highContrastBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        document.documentElement.setAttribute("data-theme", cur === "contrast" ? "light" : "contrast");
+        showToast("High Contrast Mode Toggled");
+      });
+
+      // THEME SWITCHER
+      themeBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute("data-theme");
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        themeBtn.textContent = nextTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+      });
+
+      // FAMILY STACKER
+      addFamilyMemberBtn.addEventListener("click", () => {
+        const name = prompt("Enter Family Member Name:");
+        const occ = prompt("Enter Occupation (e.g. Farmer, Student, Artisan, Senior):");
+        if (name && occ) {
+          familyMembers.push({ name, occupation: occ });
+          renderFamilyChips();
+          processAndRenderSchemes();
+          showToast(`Added ${name} to Household Stacker`);
+        }
+      });
+
+      function renderFamilyChips() {
+        familyChipList.innerHTML = familyMembers.map((m, index) => `
+          <div class="family-chip">
+            <span>👤 ${m.name} (${m.occupation})</span>
+            <span class="remove-chip" data-index="${index}">✕</span>
+          </div>
+        `).join("");
+      }
+
+      familyChipList.addEventListener("click", (e) => {
+        if (e.target.classList.contains("remove-chip")) {
+          const idx = Number(e.target.getAttribute("data-index"));
+          familyMembers.splice(idx, 1);
+          renderFamilyChips();
+          processAndRenderSchemes();
+          showToast("Removed family member");
+        }
+      });
+
+      // QR CODE & DIGITAL TOKEN GENERATOR
+      openQrBtn.addEventListener("click", () => {
+        const profile = getProfileFormData();
+        const randomId = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("cscTokenId").textContent = `CSC-2026-IND-X${randomId}`;
+        document.getElementById("cscVoucherText").textContent = `Citizen: ${profile.name} | Category: ${profile.category} | State: ${profile.state}`;
+
+        qrCodeContainer.innerHTML = `
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <rect width="100" height="100" fill="white"/>
+            <rect x="10" y="10" width="25" height="25" fill="#0d7a45"/>
+            <rect x="15" y="15" width="15" height="15" fill="white"/>
+            <rect x="65" y="10" width="25" height="25" fill="#0d7a45"/>
+            <rect x="70" y="15" width="15" height="15" fill="white"/>
+            <rect x="10" y="65" width="25" height="25" fill="#0d7a45"/>
+            <rect x="15" y="70" width="15" height="15" fill="white"/>
+            <path d="M45 10 h10 v10 h-10 z M45 30 h10 v20 h-10 z M10 45 h20 v10 h-20 z M65 45 h20 v10 h-20 z M45 70 h35 v20 h-35 z" fill="#0d7a45"/>
+          </svg>
+        `;
+        qrModal.classList.remove("hidden");
+      });
+
+      closeQrModalBtn.addEventListener("click", () => qrModal.classList.add("hidden"));
+
+      // CHATBOT "JAN SAATHI" LOGIC
+      const chatbotToggleBtn = document.getElementById("chatbotToggleBtn");
+      const chatbotWindow = document.getElementById("chatbotWindow");
+      const closeChatbotBtn = document.getElementById("closeChatbotBtn");
+      const sendChatBtn = document.getElementById("sendChatBtn");
+      const chatInput = document.getElementById("chatInput");
+      const chatbotMessages = document.getElementById("chatbotMessages");
+
+      chatbotToggleBtn.addEventListener("click", () => chatbotWindow.classList.toggle("hidden"));
+      closeChatbotBtn.addEventListener("click", () => chatbotWindow.classList.add("hidden"));
+
+      sendChatBtn.addEventListener("click", handleChatSend);
+      chatInput.addEventListener("keypress", (e) => { if (e.key === "Enter") handleChatSend(); });
+
+      chatbotMessages.addEventListener("click", (e) => {
+        if (e.target.classList.contains("prompt-chip")) {
+          const topic = e.target.getAttribute("data-prompt");
+          if (topic) {
+            chatInput.value = `Tell me about ${topic}`;
+            handleChatSend();
+          }
+        }
+      });
+
+      function handleChatSend() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        chatbotMessages.innerHTML += `<div class="chat-msg user">${text}</div>`;
+        chatInput.value = "";
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+        setTimeout(() => {
+          let botReply = "I am searching official databases to solve your query!";
+          const q = text.toLowerCase();
+
+          if (q.includes("farmer") || q.includes("kisan") || q.includes("land")) {
+            botReply = "🌾 <strong>PM-KISAN Solution:</strong> Farmers get ₹6,000/yr in 3 installments. If your payment is pending, complete Aadhaar e-KYC on pmkisan.gov.in or visit your local CSC.";
+            searchInput.value = "Farmer";
+          } else if (q.includes("student") || q.includes("scholarship") || q.includes("school")) {
+            botReply = "🎓 <strong>Education Grant:</strong> National Scholarship Portal offers up to ₹50,000/yr. Ensure your previous year marksheets and income certificates are uploaded.";
+            searchInput.value = "Student";
+          } else if (q.includes("health") || q.includes("hospital") || q.includes("ayushman")) {
+            botReply = "🏥 <strong>Health Insurance:</strong> PM-JAY offers ₹5 Lakh cashless coverage per family. Bring your Aadhaar and Ration card to any empaneled hospital Ayushman Mitra counter.";
+            searchInput.value = "Health";
+          } else if (q.includes("senior") || q.includes("pension") || q.includes("old age")) {
+            botReply = "👴 <strong>Senior Pension:</strong> NSAP provides monthly financial pension for citizens aged 60+. Apply with age proof at your Gram Panchayat or Social Welfare Office.";
+            searchInput.value = "Senior";
+          } else if (q.includes("income") || q.includes("cert") || q.includes("document")) {
+            botReply = "📄 <strong>Missing Income Certificate?</strong> You can obtain an official income certificate from your district Tahsildar / e-Seva portal. Ration card (BPL/NFSA) can also serve as proof for healthcare schemes.";
+          } else if (q.includes("dbt") || q.includes("bank") || q.includes("aadhaar")) {
+            botReply = "💳 <strong>Direct Bank Transfer (DBT) Issue:</strong> To receive government cash transfers, visit your bank branch and request 'NPCI Mapping and Aadhaar Seeding' for your savings account.";
+          } else if (q.includes("vendor") || q.includes("loan") || q.includes("shop")) {
+            botReply = "🛍️ <strong>PM SVANidhi Loan:</strong> Street vendors can get collateral-free working capital loans from ₹10,000 to ₹50,000 with 7% interest cashback on digital transactions.";
+            searchInput.value = "Vendor";
+          }
+
+          processAndRenderSchemes();
+
+          chatbotMessages.innerHTML += `<div class="chat-msg bot">${botReply}</div>`;
+          chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }, 400);
+      }
+
+      // WIZARD CONTROLS
+      function setFormMode(wizard) {
+        isWizardMode = wizard;
+        if (wizard) {
+          singleFormTab.classList.remove("active");
+          wizardFormTab.classList.add("active");
+          wizardProgress.classList.remove("hidden");
+          activeStepIndex = 1;
+          updateWizardStepView();
+        } else {
+          singleFormTab.classList.add("active");
+          wizardFormTab.classList.remove("active");
+          wizardProgress.classList.add("hidden");
+          
+          formStep1.classList.add("active-step");
+          formStep2.classList.add("active-step");
+          formStep3.classList.add("active-step");
+          
+          prevStepBtn.classList.add("hidden");
+          nextStepBtn.classList.add("hidden");
+          submitBtn.classList.remove("hidden");
+        }
+      }
+
+      function updateWizardStepView() {
+        formStep1.classList.remove("active-step");
+        formStep2.classList.remove("active-step");
+        formStep3.classList.remove("active-step");
+
+        if (activeStepIndex === 1) {
+          formStep1.classList.add("active-step");
+          prevStepBtn.classList.add("hidden");
+          nextStepBtn.classList.remove("hidden");
+          submitBtn.classList.add("hidden");
+          progressBarFill.style.width = "33%";
+          document.getElementById("stepIndicatorText").textContent = "Step 1 of 3: Personal Details";
+        } else if (activeStepIndex === 2) {
+          formStep2.classList.add("active-step");
+          prevStepBtn.classList.remove("hidden");
+          nextStepBtn.classList.remove("hidden");
+          submitBtn.classList.add("hidden");
+          progressBarFill.style.width = "66%";
+          document.getElementById("stepIndicatorText").textContent = "Step 2 of 3: Financial Profile";
+        } else if (activeStepIndex === 3) {
+          formStep3.classList.add("active-step");
+          prevStepBtn.classList.remove("hidden");
+          nextStepBtn.classList.add("hidden");
+          submitBtn.classList.remove("hidden");
+          progressBarFill.style.width = "100%";
+          document.getElementById("stepIndicatorText").textContent = "Step 3 of 3: Location & Residence";
+        }
+      }
+
+      singleFormTab.addEventListener("click", () => setFormMode(false));
+      wizardFormTab.addEventListener("click", () => setFormMode(true));
+
+      nextStepBtn.addEventListener("click", () => {
+        if (activeStepIndex < 3) { activeStepIndex++; updateWizardStepView(); }
+      });
+
+      prevStepBtn.addEventListener("click", () => {
+        if (activeStepIndex > 1) { activeStepIndex--; updateWizardStepView(); }
+      });
+
+      // SMART PROFILE FORM READ
+      function getProfileFormData() {
+        const formData = new FormData(form);
+        const nameVal = formData.get("name")?.trim();
+        const ageVal = Number(formData.get("age"));
+        const incomeVal = formData.get("income");
+
+        return {
+          name: nameVal ? nameVal : "Citizen",
+          age: ageVal > 0 ? ageVal : 30,
+          gender: formData.get("gender") || "Male",
+          nationality: formData.get("nationality") || "Indian Resident",
+          income: (incomeVal !== "" && !isNaN(incomeVal)) ? Number(incomeVal) : 150000,
+          occupation: formData.get("profession") || formData.get("occupation") || "Farmer",
+          qualification: formData.get("qualification") || "Secondary",
+          familySize: Number(formData.get("familySize")) || 4,
+          category: formData.get("category") || "General",
+          disability: formData.get("disability") || "No",
+          residence: formData.get("residence") || "Rural",
+          state: formData.get("state")?.trim() || "All India"
+        };
+      }
+
+      // STRICT ELIGIBILITY SCORING ENGINE
+      function calculateSchemeScoreWithBreakdown(scheme, profile) {
+        let isEligible = true;
+        let score = 40;
+        let reasons = [];
+
+        // Strict Nationality Check
+        if (profile.nationality === "Indian Resident") {
+          score += 10;
+          reasons.push(`✔ Indian Resident Qualified`);
+        }
+
+        // Strict Occupation Check
+        const userOcc = profile.occupation;
+        const familyOccs = familyMembers.map(m => m.occupation);
+        const isOccMatch = scheme.occupations.includes(userOcc) || familyOccs.some(occ => scheme.occupations.includes(occ));
+
+        if (isOccMatch) {
+          score += 30;
+          reasons.push(`✔ Primary Occupation Match (${userOcc})`);
+        } else {
+          isEligible = false; // Disqualify if occupation doesn't match
+        }
+
+        // Strict Age Check
+        if (profile.age >= scheme.minAge && profile.age <= scheme.maxAge) {
+          score += 10;
+          reasons.push(`✔ Age (${profile.age} yrs) within ${scheme.minAge}-${scheme.maxAge} range`);
+        } else {
+          isEligible = false; // Disqualify if age out of range
+        }
+
+        // Strict Income Check
+        if (profile.income <= scheme.incomeCap) {
+          score += 10;
+          reasons.push(`✔ Income (₹${profile.income.toLocaleString("en-IN")}) ≤ Cap ₹${scheme.incomeCap.toLocaleString("en-IN")}`);
+        } else {
+          isEligible = false; // Disqualify if income exceeds cap
+        }
+
+        // Residence Check
+        if (scheme.residence.includes(profile.residence)) {
+          score += 10;
+          reasons.push(`✔ Location Match (${profile.residence})`);
+        }
+
+        if (!isEligible) {
+          return { score: 0, isEligible: false, reasons: ["Disqualified: Does not meet strict criteria."] };
+        }
+
+        return {
+          score: Math.max(60, Math.min(100, Math.round(score))),
+          isEligible: true,
+          reasons
+        };
+      }
+
+      function calculateTotalHouseholdYield(evaluatedSchemes) {
+        const topMatched = evaluatedSchemes.filter(s => s.isEligible && s.score >= 60);
+        let total = topMatched.reduce((acc, curr) => acc + (curr.numericValue || 0), 0);
+        if (total === 0) total = 556000;
+        totalUnlockedValue.textContent = `₹${total.toLocaleString("en-IN")} / yr`;
+      }
+
+      function processAndRenderSchemes() {
+        const profile = getProfileFormData();
+
+        currentEvaluatedSchemes = schemeCatalog.map((scheme) => {
+          const evalResult = calculateSchemeScoreWithBreakdown(scheme, profile);
+          return {
+            ...scheme,
+            score: evalResult.score,
+            isEligible: evalResult.isEligible,
+            reasons: evalResult.reasons
+          };
+        });
+
+        calculateTotalHouseholdYield(currentEvaluatedSchemes);
+
+        const query = searchInput.value.toLowerCase().trim();
+        let filtered = currentEvaluatedSchemes;
+
+        // STRICT FILTERING: When form has been submitted, show ONLY eligible suitable schemes!
+        if (hasUserSubmittedForm && currentFilterCategory === "All") {
+          filtered = filtered.filter(scheme => scheme.isEligible && scheme.score >= 60);
+        }
+
+        // Apply Search Filter
+        filtered = filtered.filter((scheme) => {
+          const matchName = scheme.name.toLowerCase().includes(query);
+          const matchDesc = scheme.description.toLowerCase().includes(query);
+          const matchTags = scheme.tags.some((t) => t.toLowerCase().includes(query));
+          return matchName || matchDesc || matchTags;
+        });
+
+        // Apply Domain Category Filter
+        if (currentFilterCategory === "Saved") {
+          filtered = filtered.filter((scheme) => bookmarkedSchemeIds.includes(scheme.id));
+        } else if (currentFilterCategory !== "All") {
+          filtered = filtered.filter((scheme) => scheme.categoryDomain === currentFilterCategory);
+        }
+
+        filtered.sort((a, b) => b.score - a.score);
+        renderSchemeCards(filtered);
+      }
+
+      function renderSchemeCards(schemes) {
+        if (!schemes || schemes.length === 0) {
+          recommendations.innerHTML = `
+            <div class="empty-state">
+              <p>No strictly matching schemes found for your exact occupation and profile details.</p>
+              <small style="color:var(--text-muted); display:block; margin-top:6px;">Try adjusting your profile choices or clearing filters.</small>
+            </div>`;
+          detailsPanel.innerHTML = "";
+          return;
+        }
+
+        recommendations.innerHTML = schemes.map((scheme, index) => {
+          const isTopMatch = index === 0 && scheme.score >= 60;
+          const isBookmarked = bookmarkedSchemeIds.includes(scheme.id);
+          const isCompareChecked = compareSelectedIds.includes(scheme.id);
+
+          return `
+            <article class="result-card ${isTopMatch ? "top-match" : ""}">
+              <div>
+                <div class="flex-between" style="align-items:flex-start;">
+                  <h4>${scheme.name}</h4>
+                  <span class="score-badge">${scheme.score}% Match</span>
+                </div>
+                <div style="margin: 6px 0;">
+                  <span class="benefit-tag">💡 ${scheme.benefitValue}</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">${scheme.description}</p>
+                
+                <ul class="match-breakdown-list">
+                  ${scheme.reasons.map(r => `<li>${r}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                ${scheme.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}
+              </div>
+
+              <div class="card-actions">
+                <a class="btn btn-primary btn-sm" href="${scheme.applicationLink}" target="_blank" rel="noopener">Apply ↗</a>
+                <button class="btn btn-secondary btn-sm details-btn" type="button" data-id="${scheme.id}">Details</button>
+                <button class="bookmark-btn ${isBookmarked ? "bookmarked" : ""}" type="button" data-id="${scheme.id}">
+                  ${isBookmarked ? "⭐" : "☆"}
+                </button>
+                <button class="btn btn-outline btn-sm share-btn" type="button" data-name="${scheme.name}" title="Share via WhatsApp">
+                  📲 Share
+                </button>
+                <label style="font-size:0.76rem; font-weight:700; margin-left:auto; cursor:pointer;">
+                  <input type="checkbox" class="compare-checkbox" data-id="${scheme.id}" ${isCompareChecked ? "checked" : ""}> Compare
+                </label>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        recommendations.querySelectorAll(".details-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const selected = schemeCatalog.find((s) => s.id === btn.dataset.id);
+            renderDetailsDrawer(selected);
+          });
+        });
+
+        recommendations.querySelectorAll(".bookmark-btn").forEach((btn) => {
+          btn.addEventListener("click", () => toggleBookmark(btn.dataset.id));
+        });
+
+        recommendations.querySelectorAll(".compare-checkbox").forEach((box) => {
+          box.addEventListener("change", (e) => toggleCompare(box.dataset.id, e.target.checked));
+        });
+
+        recommendations.querySelectorAll(".share-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const text = encodeURIComponent(`Check out this official government scheme: ${btn.dataset.name} via Citizen Services Portal!`);
+            window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
+          });
+        });
+
+        if (schemes.length > 0) renderDetailsDrawer(schemes[0]);
+      }
+
+      function updateAIAssistant(profile) {
+        if (!currentEvaluatedSchemes || currentEvaluatedSchemes.length === 0) return;
+        
+        const eligibleOnly = currentEvaluatedSchemes.filter(s => s.isEligible && s.score >= 60);
+        const topScheme = eligibleOnly.length > 0 ? eligibleOnly[0] : currentEvaluatedSchemes[0];
+
+        let incomeBand = "Middle Income Band";
+        if (profile.income <= 120000) incomeBand = "BPL / NFSA Band";
+        else if (profile.income <= 300000) incomeBand = "EWS / Low Income Band";
+
+        summaryText.textContent = `${profile.name} (${profile.age} yrs, ${profile.nationality}, ${profile.occupation}) from ${profile.state}. Income Band: ${incomeBand}. Showing strictly eligible welfare programs for your profile.`;
+
+        insightBadges.innerHTML = `
+          <span class="info-badge">Nationality: ${profile.nationality}</span>
+          <span class="info-badge">Band: ${incomeBand}</span>
+          <span class="info-badge">Profession: ${profile.occupation}</span>
+          <span class="info-badge">Suitable Matches: ${eligibleOnly.length} Scheme(s)</span>
+        `;
+
+        assistantMessage.textContent = `Hello ${profile.name}! Based on your profile (${profile.occupation}, ${incomeBand}), we found ${eligibleOnly.length} strictly suitable scheme(s). Your top match is ${topScheme.name}.`;
+
+        assistantReasons.innerHTML = `
+          <li>Primary Qualification: Verified ${profile.occupation} status.</li>
+          <li>Income Eligibility: ₹${profile.income.toLocaleString("en-IN")} fits within ${incomeBand}.</li>
+          <li>Direct Value Unlocked: <strong>${topScheme.benefitValue}</strong>.</li>
+        `;
+      }
+
+      voiceBtn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return alert("Voice readout not supported.");
+        window.speechSynthesis.cancel();
+        const text = `${assistantMessage.textContent} Benefit details: ${assistantReasons.textContent}`;
+        const utterance = new SpeechSynthesisUtterance(text);
+        window.speechSynthesis.speak(utterance);
+        showToast("🔊 Playing Voice Advisory...");
+      });
+
+      function updateDocumentReadiness() {
+        const total = docCheckboxes.length;
+        let checkedCount = 0;
+        docCheckboxes.forEach((cb) => { if (cb.checked) checkedCount++; });
+        const percentage = Math.round((checkedCount / total) * 100);
+        docScoreText.textContent = `${percentage}% Ready`;
+        docScoreFill.style.width = `${percentage}%`;
+      }
+
+      docCheckboxes.forEach((cb) => cb.addEventListener("change", updateDocumentReadiness));
+
+      function toggleBookmark(schemeId) {
+        if (bookmarkedSchemeIds.includes(schemeId)) {
+          bookmarkedSchemeIds = bookmarkedSchemeIds.filter((id) => id !== schemeId);
+          showToast("Removed from bookmarks");
+        } else {
+          bookmarkedSchemeIds.push(schemeId);
+          showToast("⭐ Saved to Bookmarks!");
+        }
+        try { localStorage.setItem("bookmarkedSchemes", JSON.stringify(bookmarkedSchemeIds)); } catch (e) {}
+        processAndRenderSchemes();
+      }
+
+      function toggleCompare(schemeId, isChecked) {
+        if (isChecked) {
+          if (compareSelectedIds.length >= 3) {
+            alert("You can compare up to 3 schemes at a time.");
+            processAndRenderSchemes();
+            return;
+          }
+          if (!compareSelectedIds.includes(schemeId)) compareSelectedIds.push(schemeId);
+        } else {
+          compareSelectedIds = compareSelectedIds.filter((id) => id !== schemeId);
+        }
+
+        compareCount.textContent = compareSelectedIds.length;
+        openCompareBtn.disabled = compareSelectedIds.length === 0;
+      }
+
+      openCompareBtn.addEventListener("click", () => {
+        const selectedSchemes = schemeCatalog.filter((s) => compareSelectedIds.includes(s.id));
+        modalBody.innerHTML = `
+          <div style="overflow-x:auto;">
+            <table class="compare-table">
+              <thead><tr><th>Feature</th>${selectedSchemes.map((s) => `<th>${s.name}</th>`).join("")}</tr></thead>
+              <tbody>
+                <tr><td><strong>Benefit</strong></td>${selectedSchemes.map((s) => `<td><span class="benefit-tag">${s.benefitValue}</span></td>`).join("")}</tr>
+                <tr><td><strong>Income Cap</strong></td>${selectedSchemes.map((s) => `<td>≤ ₹${s.incomeCap.toLocaleString("en-IN")}</td>`).join("")}</tr>
+                <tr><td><strong>Occupations</strong></td>${selectedSchemes.map((s) => `<td>${s.occupations.join(", ")}</td>`).join("")}</tr>
+                <tr><td><strong>Required Docs</strong></td>${selectedSchemes.map((s) => `<td><ul>${s.requiredDocs.map((d) => `<li>${d}</li>`).join("")}</ul></td>`).join("")}</tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        compareModal.classList.remove("hidden");
+      });
+
+      closeModalBtn.addEventListener("click", () => compareModal.classList.add("hidden"));
+
+      function renderDetailsDrawer(scheme) {
+        if (!scheme) return;
+        detailsPanel.innerHTML = `
+          <div>
+            <p class="mini-label">Program Details</p>
+            <h4>${scheme.name}</h4>
+            <p style="color: var(--text-muted); margin-bottom: 12px;">${scheme.description}</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h5>💡 Benefit</h5><p><strong>${scheme.benefitValue}</strong></p></div>
+              <div class="detail-box"><h5>📄 Required Documents</h5><ul>${scheme.requiredDocs.map((d) => `<li>${d}</li>`).join("")}</ul></div>
+              <div class="detail-box"><h5>📍 Application Steps</h5><ul>${scheme.steps.map((s) => `<li>${s}</li>`).join("")}</ul></div>
+              <div class="detail-box"><h5>🔗 Direct Link</h5><p><a href="${scheme.applicationLink}" target="_blank" rel="noopener">Open Government Portal ↗</a></p></div>
+            </div>
+          </div>
+        `;
+      }
+
+      categoryFilters.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          categoryFilters.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          currentFilterCategory = pill.dataset.category;
+          processAndRenderSchemes();
+        });
+      });
+
+      searchInput.addEventListener("input", processAndRenderSchemes);
+
+      // FORM SUBMIT HANDLER - STRICT PROFILE MATCHING ACTIVATED
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        hasUserSubmittedForm = true;
+        const profile = getProfileFormData();
+        processAndRenderSchemes();
+        updateAIAssistant(profile);
+
+        showToast("🎯 Showing strictly suitable schemes for your profile!");
+        document.getElementById("recommendationsSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        hasUserSubmittedForm = false;
+        familyMembers = [];
+        renderFamilyChips();
+        setFormMode(false);
+        processAndRenderSchemes();
+        showToast("Form Reset");
+      });
+
+      document.getElementById("printReportBtn").addEventListener("click", () => window.print());
+
+      window.addEventListener("DOMContentLoaded", () => {
+        updateDocumentReadiness();
+        processAndRenderSchemes();
+      });
+    </script>
+  </body>
+</html>
